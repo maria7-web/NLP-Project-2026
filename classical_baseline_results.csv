@@ -1,0 +1,2 @@
+Model,Test Accuracy,Test Macro-F1,Test Macro Precision,Test Macro Recall
+TF-IDF + Multinomial Naive Bayes,0.8757001867164578,0.875872010258149,0.8777579442744706,0.8757055629728526
