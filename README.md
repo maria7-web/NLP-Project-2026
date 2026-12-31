@@ -196,6 +196,16 @@ Manual error type and explanation fields can be completed by reviewing the miscl
 
 ## 9. Streamlit Web Application
 
+
+## 🚀 Live Demo
+
+You can try the News Category Classification application here:
+
+### [Open News Classifier App](https://byte-carter-agencies-saw.trycloudflare.com)
+
+The application allows users to classify English news articles into five categories using Naive Bayes, Logistic Regression, and BiLSTM models.
+
+
 An interactive web application is generated using Streamlit.
 
 The application allows users to:
@@ -214,73 +224,7 @@ The application supports:
 
 The displayed confidence is a model output and is not a guarantee that a prediction is correct.
 
-### Run the Application
-
-```bash
-streamlit run app.py
-```
-
-The application requires the trained model files and metadata stored in the `models/` directory.
-
-## 10. Installation and Execution
-
-### Requirements
-
-- Python 3.10+
-- Jupyter Notebook or Google Colab.
-- Packages listed in `requirements.txt`.
-- Internet access for downloading the dataset.
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/maria7-web/NLP-Project-2026.git
-
-cd NLP-Project-2026
-```
-
-### Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-On Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-On macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Run the Project
-
-1. Open the project notebook in Jupyter or Google Colab.
-2. Execute the notebook cells in order.
-3. Download and explore the dataset.
-4. Perform preprocessing and data splitting.
-5. Train the classical machine learning models.
-6. Train and tune the BiLSTM model.
-7. Evaluate all models.
-8. Generate error analysis and visualizations.
-9. Generate the Streamlit application.
-10. Run the application using:
-
-```bash
-streamlit run app.py
-```
-
-## 11. Repository Structure
+## 10. Repository Structure
 
 ```text
 NLP-Project-2026/
@@ -329,35 +273,6 @@ NLP-Project-2026/
 └── README.md
 ```
 
-## 12. Reproducibility
 
-To ensure reproducibility:
-
-- Fixed random states are used during sampling and splitting.
-- Stratified splitting preserves category distribution.
-- TensorFlow/Keras random seeds are configured.
-- The same data splits are used for model comparison.
-
-## 13. Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- TensorFlow / Keras
-- Natural Language Processing
-- TF-IDF
-- Multinomial Naive Bayes
-- Logistic Regression
-- BiLSTM
-- Matplotlib
-- Seaborn
-- Streamlit
-- Jupyter Notebook
-- Google Colab
-
-## 14. Acknowledgements
-
-This project was developed as part of the DS 450 Natural Language Processing course at Jordan University of Science and Technology (JUST).
 
 Dataset source: [News Category Dataset v3 – Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset)
