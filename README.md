@@ -197,12 +197,6 @@ Manual error type and explanation fields can be completed by reviewing the miscl
 ## 9. Streamlit Web Application
 
 
-## 🚀 Live Demo
-
-You can try the News Category Classification application here:
-
-### [Open News Classifier App](https://byte-carter-agencies-saw.trycloudflare.com)
-
 The application allows users to classify English news articles into five categories using Naive Bayes, Logistic Regression, and BiLSTM models.
 
 
