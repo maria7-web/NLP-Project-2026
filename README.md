@@ -235,7 +235,7 @@ NLP-Project-2026/
 │       └── test.csv
 │
 ├── notebooks/
-│   └── project_notebook.ipynb
+│   └── news_classification.ipynb
 │
 ├── models/
 │   ├── tfidf_multinomial_nb.joblib
