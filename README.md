@@ -217,21 +217,28 @@ The application supports:
 - BiLSTM.
 
 The displayed confidence is a model output and is not a guarantee that a prediction is correct.
+
 ## Running the Streamlit Application
 
-Install the required dependencies:
+1. Clone or download the repository.
+2. Open a terminal in the repository's root directory.
+3. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application from the repository's root directory:
+4. Run the Streamlit application:
 
 ```bash
 streamlit run app.py
 ```
 
-Open http://localhost:8501 in your browser.
+5. Open http://localhost:8501 in your browser.
+
+The application allows users to classify English news text
+using Naive Bayes, Logistic Regression, and BiLSTM models
+and displays the predicted category and class probabilities.
 
 ## 10. Repository Structure
 
