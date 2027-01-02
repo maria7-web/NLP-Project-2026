@@ -284,8 +284,6 @@ NLP-Project-2026/
 │
 ├── app.py
 ├── requirements.txt
-├── AI_USE.md
-├── CONTRIBUTIONS.md
 └── README.md
 ```
 
