@@ -1,24 +1,21 @@
-# NLP-Project-2026
-Natural Language Processing Course Project
-
 # News Category Classification Using Natural Language Processing
 
 **Course:** DS 450 – Natural Language Processing  
 **University:** Jordan University of Science and Technology (JUST)
 
-This project builds an end-to-end Natural Language Processing (NLP) system to classify English news articles into five categories. It includes data exploration, preprocessing, classical machine learning, deep learning, model evaluation, error analysis, and an interactive Streamlit application.
+This project builds an end-to-end NLP system to classify English news articles into five categories using classical machine-learning and a neural-network model. It includes data exploration, text preprocessing, model training and evaluation, error analysis, and an interactive Streamlit application.
 
 ## 1. Project Overview
 
-The system classifies news articles into five categories:
+The system classifies news text into:
 
-- Business
-- Entertainment
-- Sports
-- Travel
-- Wellness
+- BUSINESS
+- ENTERTAINMENT
+- SPORTS
+- TRAVEL
+- WELLNESS
 
-The input text combines the article's `headline` and `short_description`.
+The input combines the article's `headline` and `short_description`.
 
 Three models are implemented and compared:
 
@@ -26,267 +23,108 @@ Three models are implemented and compared:
 2. TF-IDF + Logistic Regression
 3. BiLSTM (Bidirectional Long Short-Term Memory)
 
-The project uses fixed, stratified training, validation, and testing datasets to ensure reproducibility.
-
-## 2. Dataset Information
+## 2. Dataset
 
 - **Dataset:** News Category Dataset v3
 - **File:** `News_Category_Dataset_v3.json`
-- **Source:** [Kaggle Dataset](https://www.kaggle.com/datasets/rmisra/news-category-dataset)
-- **Original Dataset:** 209,527 articles across 42 categories.
-- **Selected Sample:** 25,000 articles.
-- **Selected Categories:** Business, Entertainment, Sports, Travel, Wellness.
-- **Sampling:** 5,000 articles per category.
-- **Random State:** 42.
+- **Source:** [Kaggle – News Category Dataset](https://www.kaggle.com/datasets/rmisra/news-category-dataset)
+- **Original dataset:** 209,527 articles across 42 categories.
+- **Selected sample:** 25,000 articles (5,000 per selected category).
+- **Random state:** 42.
+- **After preprocessing and duplicate removal:** 24,989 records.
 
-### Dataset Distribution
+### Dataset split
 
-| Category | Articles |
-|---|---:|
-| Business | 5,000 |
-| Entertainment | 5,000 |
-| Sports | 5,000 |
-| Travel | 5,000 |
-| Wellness | 5,000 |
-| **Total** | **25,000** |
-
-After preprocessing and duplicate removal, 24,989 records remain.
-
-## 3. Exploratory Data Analysis (EDA)
-
-The EDA stage includes:
-
-- Dataset inspection and exploration.
-- Category distribution analysis.
-- Selection of five target categories.
-- Random sampling of 5,000 articles per category.
-- Headline and description analysis.
-- Text length analysis.
-- Word frequency analysis.
-- Missing values and duplicate detection.
-
-## 4. Text Preprocessing
-
-The preprocessing pipeline applies the following operations:
-
-1. HTML entity decoding.
-2. Unicode normalization.
-3. HTML tag removal.
-4. URL removal.
-5. Lowercase conversion.
-6. Number replacement using `numtoken`.
-7. Accent removal.
-8. Special character cleaning.
-9. Whitespace normalization.
-10. Duplicate and empty text removal.
-
-The final cleaned dataset contains 24,989 records.
-
-## 5. Data Splitting
-
-The dataset is divided using stratified sampling with `random_state=42`.
-
-| Dataset | Records | Percentage |
+| Split | Records | Percentage |
 |---|---:|---:|
 | Training | 17,491 | 70% |
 | Validation | 3,749 | 15% |
 | Testing | 3,749 | 15% |
 | **Total** | **24,989** | **100%** |
 
-The notebook also checks for overlapping cleaned text between the splits.
+The data was split using stratified sampling.
 
-## 6. Machine Learning Models
+## 3. Text Preprocessing
 
-### 6.1 Multinomial Naive Bayes
+The preprocessing pipeline includes HTML entity decoding, Unicode normalization, HTML tag and URL removal, lowercasing, number replacement, accent removal, special-character cleaning, whitespace normalization, and removal of empty or duplicate text records.
 
-The first model uses a Scikit-learn pipeline consisting of:
+## 4. Models
 
-- TF-IDF Vectorizer.
-- Maximum features: 20,000.
-- Unigrams.
-- English stop-word removal.
-- `min_df=3`.
-- `max_df=0.95`.
-- `sublinear_tf=True`.
-- Multinomial Naive Bayes with `alpha=2`.
+### 4.1 Multinomial Naive Bayes
 
-### 6.2 Logistic Regression
+The classical pipeline uses TF-IDF features and Multinomial Naive Bayes.
 
-The second classical model uses:
+### 4.2 Logistic Regression
 
-- TF-IDF Vectorizer.
-- Maximum features: 20,000.
-- Unigrams.
-- English stop-word removal.
-- `max_iter=1000`.
-- `random_state=42`.
-- `C=0.25`.
+The second classical model uses TF-IDF features and Logistic Regression.
 
-### 6.3 BiLSTM Neural Network
+### 4.3 BiLSTM
 
-The neural model is implemented using TensorFlow and Keras.
+The neural model uses a TextVectorization layer, an embedding layer, a bidirectional LSTM, dropout regularization, and a dense softmax output layer for the five categories.
 
-Its architecture includes:
+The final saved metadata records the neural configuration as `[32, 0.4, 32]`. The neural model is included in the comparison and remains available in the application.
 
-- TextVectorization layer.
-- Maximum vocabulary size: 15,000.
-- Sequence length: 100.
-- Embedding dimension: 128.
-- Bidirectional LSTM layer.
-- Dropout regularization.
-- Dense output layer.
-- Softmax activation for five categories.
+## 5. Model Evaluation
 
-The final tuning stage compares:
+Model selection was based on **Validation Macro-F1**, not the test set. The test set was used for final evaluation.
 
-- 32 LSTM units with 0.3 dropout.
-- 64 LSTM units with 0.3 dropout.
-- 64 LSTM units with 0.5 dropout.
+### Validation results
 
-The selected configuration uses 64 LSTM units and 0.3 dropout.
+| Model | Validation Accuracy | Validation Macro-F1 |
+|---|---:|---:|
+| Naive Bayes | **0.8661** | **0.8657** |
+| Logistic Regression | 0.8632 | 0.8631 |
+| BiLSTM | 0.8389 | 0.8384 |
 
-Training configuration:
+### Final test results
 
-- Optimizer: Adam.
-- Learning rate: 0.001.
-- Batch size: 64.
-- Maximum epochs: 15.
-- Early stopping patience: 2.
+| Model | Training Accuracy | Test Accuracy | Macro Precision | Macro Recall | Test Macro-F1 | Generalization Gap |
+|---|---:|---:|---:|---:|---:|---:|
+| Naive Bayes | 0.9144 | **0.8698** | **0.8725** | 0.8698 | **0.8699** | 0.0445 |
+| Logistic Regression | 0.9013 | 0.8538 | 0.8549 | 0.8538 | 0.8539 | 0.0475 |
+| BiLSTM | 0.9535 | 0.8384 | 0.8391 | 0.8383 | 0.8382 | 0.1152 |
 
-## 7. Model Evaluation
+Naive Bayes was selected as the deployment model because it achieved the highest Validation Macro-F1 (0.8657). It also achieved the highest test accuracy and test Macro-F1 among the evaluated models.
 
-The models are evaluated using:
+BiLSTM achieved higher training accuracy but had a larger generalization gap, indicating a greater tendency to overfit.
 
-- Accuracy.
-- Macro Precision.
-- Macro Recall.
-- Macro F1-score.
-- Generalization Gap.
+## 6. Error Analysis
 
-### Final Test Results
+The notebook extracts 15 incorrectly classified examples from the selected Naive Bayes model for review. The manual error-type and explanation fields should be completed after reviewing those examples. The previous error-analysis file associated with BiLSTM should not be presented as the final Naive Bayes error analysis.
 
-| Model | Training Accuracy | Test Accuracy | Macro Precision | Macro Recall | Macro F1 |
-|---|---:|---:|---:|---:|---:|
-| Naive Bayes | 0.9144 | **0.8698** | 0.8725 | 0.8698 | **0.8699** |
-| BiLSTM | 0.9737 | 0.8656 | 0.8661 | 0.8656 | 0.8657 |
-| Logistic Regression | 0.9013 | 0.8538 | 0.8549 | 0.8538 | 0.8539 |
+## 7. Streamlit Application
 
-Multinomial Naive Bayes achieved the highest test accuracy and Macro F1-score in this experiment.
+The Streamlit application supports all three trained models:
 
-BiLSTM achieved the highest training accuracy, but also showed a larger generalization gap.
+- Naive Bayes
+- Logistic Regression
+- BiLSTM
 
-## 8. Error Analysis
+Users can enter a news headline and description, select a model, and view the predicted category and model confidence scores. The default deployment model is Naive Bayes, as specified in `models/metadata.json`.
 
-The project includes error analysis to understand incorrect predictions.
+The displayed confidence is a model score and is not a guarantee that a prediction is correct.
 
-Generated files include:
-
-- `reports/error_analysis_examples.csv`
-- `reports/final_error_analysis.csv`
-
-The analysis includes:
-
-- Original article text.
-- Cleaned text.
-- Actual category.
-- Predicted category.
-- Incorrect predictions.
-
-Manual error type and explanation fields can be completed by reviewing the misclassified examples.
-
-## 9. Streamlit Web Application
-
-
-The application allows users to classify English news articles into five categories using Naive Bayes, Logistic Regression, and BiLSTM models.
-
-
-An interactive web application is generated using Streamlit.
-
-The application allows users to:
-
-1. Select one of the three trained models.
-2. Enter a news headline and description.
-3. Submit the text for classification.
-4. View the predicted news category.
-5. View confidence scores for all five categories.
-
-The application supports:
-
-- Naive Bayes.
-- Logistic Regression.
-- BiLSTM.
-
-The displayed confidence is a model output and is not a guarantee that a prediction is correct.
-
-## Running the Streamlit Application
+### Run locally
 
 1. Clone or download the repository.
-2. Open a terminal in the repository's root directory.
-3. Install the required dependencies:
+2. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the Streamlit application:
+3. Run:
 
 ```bash
 streamlit run app.py
 ```
 
-5. Open http://localhost:8501 in your browser.
+4. Open `http://localhost:8501` in a browser.
 
-The application allows users to classify English news text
-using Naive Bayes, Logistic Regression, and BiLSTM models
-and displays the predicted category and class probabilities.
+## 8. Main Project Files
 
-## 10. Repository Structure
+The repository includes the notebook, Streamlit application, saved models, metadata, evaluation reports, and generated figures. File and folder names in the repository should be checked against the actual uploaded repository contents.
 
-```text
-NLP-Project-2026/
-│
-├── data/
-│   ├── raw/
-│   │   └── News_Category_Dataset_v3.json
-│   │
-│   └── processed/
-│       ├── selected_news_25000.csv
-│       ├── cleaned_news.csv
-│       ├── train.csv
-│       ├── validation.csv
-│       └── test.csv
-│
-├── notebooks/
-│   └── news_classification.ipynb
-│
-├── models/
-│   ├── tfidf_multinomial_nb.joblib
-│   ├── tfidf_logistic_regression.joblib
-│   ├── bilstm.keras
-│   └── metadata.json
-│
-├── reports/
-│   ├── error_analysis_examples.csv
-│   ├── neural_tuning.csv
-│   ├── final_results.csv
-│   ├── three_models_comparison.csv
-│   ├── final_error_analysis.csv
-│   │
-│   └── figures/
-│       ├── figure2_validation_confusion_matrix.png
-│       ├── figure2_validation_confusion_matrix_lr.png
-│       ├── figure3_baseline_results.png
-│       ├── neural_loss.png
-│       ├── neural_accuracy.png
-│       ├── test_BiLSTM.png
-│       ├── accuracy_comparison.png
-│       └── training_test_comparison.png
-│
-├── app.py
-├── requirements.txt
-└── README.md
-```
+## Dataset Source
 
-
-
-Dataset source: [News Category Dataset v3 – Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset)
+[News Category Dataset v3 – Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset)
